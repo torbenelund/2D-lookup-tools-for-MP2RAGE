@@ -9,6 +9,9 @@ As seen in the figure below it is now possible to find the correct $R_1$ value, 
 
 ![2D-LUT-Procedure](https://github.com/user-attachments/assets/fd1a32a0-98e6-4052-8403-77bc225c4fd2)
 
+## R1-nulling and normalised 2D lookup procedure
+A solution to the R1-nulling phenomenon described in Ruijters et al. (2024) was implemented in the repository on 3 December 2026. As described, R1-nulling occurs due to noise at the extremes of the translation curves where the curves fold back away from the limit of the curve. Distance calculations wrongly ascribe data points to the outside of the folds of the curve rather than the maximum/minimum. One property of the UNI and DSR curves is that the limit of one corresponds to zero in the other, i.e. when abs(UNI) = 0.5, then DSR = 0 and vice versa. On the 2D plane of UNI x DSR, this means that, to more accurately ascribe R1 to a UNI/DSR pair, we can project outwards from the origin, rather than assign R1 based on distance. This projection is effectively achieved by normalising the UNI/DSR pairs in both the lookup table and the measurements, eliminating the R1-nulling effect. A positional arguments was added to the `apply_MP2RAGE_2DLUT` function (`true` by default) to control whether this normalisation step is applied.
+
 ## Installation:
 Add the entire 2D-lookup-tools-for-MP2RAGE directory to your matlabpath with subdirectories, and make sure you have the required software installed.
 
